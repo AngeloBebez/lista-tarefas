@@ -1,0 +1,14 @@
+<header class="header">
+  <div class="header-title">Tarefas NG</div>
+
+  <button class="menu-btn" (click)="alternarMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<div *ngIf="menuAberto" class="menu-popup">
+  <button (click)="irParaHome()">Tela Home</button>
+  <button (click)="irParaTarefaNova()">Tela Tarefa Nova</button>
+</div>

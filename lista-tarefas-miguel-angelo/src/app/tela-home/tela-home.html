@@ -1,0 +1,30 @@
+<div class="header">
+  <h2>Tarefas - {{ dataAtual | date:'dd MMMM yyyy' }}</h2>
+</div>
+
+<div class="add-container">
+  <button class="btn-add" (click)="adicionarTarefa()">✚ Adicionar</button>
+</div>
+
+
+<div *ngIf="tarefas.length === 0" class="msg-vazio">
+  Nenhuma tarefa cadastrada.
+</div>
+
+<div class="cards">
+  <div class="card" *ngFor="let t of tarefas; let i = index">
+
+    <span class="prioridade {{ t.prioridade.toLowerCase() }}">
+      {{ t.prioridade }}
+    </span>
+
+    <h3>{{ t.nome }}</h3>
+
+    <p>Vencimento: {{ t.dataLimite | date:'fullDate' }}</p>
+
+    <div class="botoes">
+      <button class="btn-edit" (click)="editarTarefa(i)">Editar</button>
+      <button class="btn-delete" (click)="deletarTarefa(i)">Deletar</button>
+    </div>
+  </div>
+</div>

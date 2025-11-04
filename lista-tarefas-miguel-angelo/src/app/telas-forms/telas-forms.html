@@ -1,0 +1,56 @@
+<div class="container-tarefa">
+  <h2 class="titulo">{{ titulo }}</h2>
+
+  <form (submit)="submitForm()" #formTarefa="ngForm" novalidate>
+    <label for="nome">Nome</label>
+    <input
+      type="text"
+      id="nome"
+      name="nome"
+      [(ngModel)]="tarefa.nome"
+      placeholder="Informe a tarefa"
+      required
+    />
+
+    <label for="prioridade">Prioridade</label>
+    <select
+      id="prioridade"
+      name="prioridade"
+      [(ngModel)]="tarefa.prioridade"
+      required
+    >
+      <option value="Alta">Alta</option>
+      <option value="Média">Média</option>
+      <option value="Baixa">Baixa</option>
+    </select>
+
+    <label for="dataLimite">Data limite</label>
+    <input
+      type="date"
+      id="dataLimite"
+      name="dataLimite"
+      [(ngModel)]="tarefa.dataLimite"
+      required
+    />
+
+    <label>Categoria</label>
+    <div class="categorias">
+      <button
+        type="button"
+        *ngFor="let cat of categorias"
+        [class.ativo]="tarefa.categoria === cat"
+        (click)="selecionarCategoria(cat)"
+      >
+        {{ cat }}
+      </button>
+    </div>
+
+    <button
+      type="submit"
+      class="btn-salvar"
+      [disabled]="!formTarefa.valid"
+    >
+      {{ textoBotao }}
+    </button>
+  </form>
+</div>
